@@ -1,12 +1,15 @@
 const http=require("http"),fs=require("fs"),path=require("path"),crypto=require("crypto");
 try{process.loadEnvFile()}catch{}
-const {PORT=3000,SMTP_HOST,SMTP_PORT=587,SMTP_USER,SMTP_PASS,ADMIN_EMAILS=""}=process.env;
+const {PORT=3000,BREVO_API_KEY,SENDER_EMAIL,ADMIN_EMAILS=""}=process.env;
 const DB_FILE=path.join(__dirname,"data.json");
 const db=fs.existsSync(DB_FILE)?JSON.parse(fs.readFileSync(DB_FILE)):{users:{}};
 const save=()=>fs.writeFileSync(DB_FILE,JSON.stringify(db,null,2));
 const otps=new Map(),sessions=new Map();
 const admins=ADMIN_EMAILS.toLowerCase().split(",").map(s=>s.trim()).filter(Boolean);
-const mailer=SMTP_HOST?require("nodemailer").createTransport({host:SMTP_HOST,port:+SMTP_PORT,secure:+SMTP_PORT===465,auth:{user:SMTP_USER,pass:SMTP_PASS}}):null;
+async function sendOtp(to,code){
+  const r=await fetch("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":BREVO_API_KEY,"content-type":"application/json"},body:JSON.stringify({sender:{name:"FarmWise",email:SENDER_EMAIL},to:[{email:to}],subject:"Your FarmWise OTP",textContent:`Your OTP is ${code}. It is valid for 5 minutes.`})});
+  if(!r.ok)throw new Error("Brevo "+r.status+": "+await r.text());
+}
 const clean=(v,n=60)=>String(v||"").trim().slice(0,n);
 const event=(email,e)=>{const u=db.users[email];u.events=[...u.events,{...e,at:Date.now()}].slice(-300);save()};
 
@@ -24,9 +27,8 @@ const routes={
     if(old&&Date.now()-old.sent<30000)return [429,"Wait 30 seconds before asking for a new OTP."];
     const code=String(crypto.randomInt(100000,1000000));
     otps.set(email,{code,pend,sent:Date.now(),tries:0});
-    if(mailer)await mailer.sendMail({from:SMTP_USER,to:email,subject:"Your FarmWise OTP",text:`Your OTP is ${code}. It is valid for 5 minutes.`});
-    else console.log(`OTP for ${email}: ${code}`);
-    return [200,{sent:!!mailer}];
+    try{await sendOtp(email,code)}catch(e){otps.delete(email);throw e}
+    return [200,{sent:true}];
   },
   "POST /api/verify"({email,otp}){
     email=clean(email,100).toLowerCase();
