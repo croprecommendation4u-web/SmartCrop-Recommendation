@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FarmWise: Crop Recommendation System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="login">
+<h1>FarmWise</h1>
+<p class="lead">Register once, then log in with your email address and an OTP to get crop recommendations and the crop calendar.</p>
+<form id="lf">
+ <div class="modes" id="modes"><button type="button" data-m="login" aria-selected="true">Log in</button><button type="button" data-m="reg" aria-selected="false">Register</button></div>
+ <div id="step1">
+  <div id="regf" hidden>
+   <label class="t" for="nm">Full name</label><input class="fld" id="nm" maxlength="60" autocomplete="name">
+   <label class="t" for="vl">Village or town</label><input class="fld" id="vl" maxlength="60">
+   <label class="t" for="ds">District</label><input class="fld" id="ds" maxlength="60">
+   <label class="t" for="st">State</label><input class="fld" id="st" maxlength="40">
+  </div>
+  <label class="t" for="ph">Email address</label>
+  <input class="fld" id="ph" type="email" maxlength="100" placeholder="name@example.com" autocomplete="email">
+  <button class="go" type="submit" id="s1b">Send OTP</button>
+ </div>
+ <div id="step2" hidden>
+  <label class="t" for="otp">Enter the 6-digit OTP sent to <span id="phs"></span></label>
+  <div class="demo" id="demo"></div>
+  <input class="fld" id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <button class="go" type="submit" id="s2b">Verify and log in</button><br>
+  <button type="button" class="link" id="resend">Resend OTP</button>
+  <button type="button" class="link" id="chg">Change email</button>
+ </div>
+ <p class="err" id="lerr" role="alert"></p>
+<p class="hint" id="dbnote">Your name, place, email address, login times and crop searches are saved as your history.</p>
+</form>
+</section>
+<div id="app" hidden>
+<div class="user"><span id="who"></span><button class="link" id="out" type="button">Log out</button></div>
+<h1>FarmWise</h1>
+<p class="lead">A crop recommendation system. Describe your field and get a ranked list of crops that suit it. Scores come from how well each crop’s needs match your soil, season, rainfall and water supply.</p>
+
+<div class="tabs" role="tablist"><button type="button" role="tab" data-t="rec" aria-selected="true">Recommend crops</button><button type="button" role="tab" data-t="cal" aria-selected="false">Crop calendar</button><button type="button" role="tab" data-t="pest" aria-selected="false">Pests and disease</button><button type="button" role="tab" data-t="wx" aria-selected="false">Weather alerts</button><button type="button" role="tab" data-t="adm" id="admtab" aria-selected="false" hidden>Users and history</button></div>
+<div id="tab-rec">
+<form id="f">
+  <fieldset><legend>Soil type</legend>
+    <div class="opts" id="soil"></div></fieldset>
+  <fieldset><legend>Season</legend>
+    <div class="opts" id="season"></div>
+    <p class="hint">Kharif: monsoon. Rabi: winter. Zaid: summer.</p></fieldset>
+  <div>
+    <label class="t" for="rain">Annual rainfall: <output id="rv">800</output> mm</label>
+    <input type="range" id="rain" min="100" max="2500" step="50" value="800">
+    <p class="hint">Use your local yearly average.</p>
+  </div>
+  <fieldset><legend>Water availability</legend>
+    <div class="opts" id="water"></div>
+    <p class="hint">Irrigation means a canal, well or borewell you can rely on.</p></fieldset>
+  <div class="full"><p class="hint">Soil test values are optional. Copy them from your soil health card.</p></div>
+<div><label class="t" for="sn">Nitrogen, N (kg/ha)</label><input class="fld" type="number" step="any" min="0" id="sn" ></div><div><label class="t" for="sp">Phosphorus, P (kg/ha)</label><input class="fld" type="number" step="any" min="0" id="sp" ></div><div><label class="t" for="sk">Potassium, K (kg/ha)</label><input class="fld" type="number" step="any" min="0" id="sk" ></div><div><label class="t" for="sph">Soil pH</label><input class="fld" type="number" step="any" min="0" id="sph" max="14"></div>
+<div class="full"><button class="go" type="submit">Recommend crops</button></div>
+</form>
+
+<section id="results" aria-live="polite">
+  <p class="empty">Choose your conditions above, then select “Recommend crops”.</p>
+</section>
+</div>
+<div id="tab-cal" hidden>
+<p class="lead">When to sow and harvest each crop. These are typical timings for most of India, and local weather can shift them by a few weeks. The highlighted month is the current one.</p>
+<label class="t" for="cs">Show</label>
+<select id="cs" class="fld cs"><option value="All">All crops</option><option>Kharif</option><option>Rabi</option><option>Zaid</option></select>
+<div class="legend"><span><i class="s"></i>Sow</span><span><i class="g"></i>Growing</span><span><i class="h"></i>Harvest</span></div>
+<div class="scroll"><table id="cal"></table></div>
+</div>
+<div id="tab-pest" hidden><div class="panel">
+<label class="t" for="pc">Crop</label><select class="fld cs" id="pc"></select>
+<label class="t" for="sym">What do you see?</label><input class="fld" id="sym" maxlength="200" placeholder="e.g. yellow spots, holes in leaves">
+<button class="go" type="button" id="dg">Check problem</button>
+<p class="hint">Basic symptom guide only, and it can be wrong. Confirm with an agriculture officer before spraying.</p>
+<div id="dx" aria-live="polite"></div></div></div>
+<div id="tab-wx" hidden><div class="panel"><p class="hint">Enter values from your local forecast. This page does not fetch live weather.</p>
+<div><label class="t" for="wmax">Highest temperature (°C)</label><input class="fld" type="number" step="any" min="0" id="wmax" ></div><div><label class="t" for="wmin">Lowest temperature (°C)</label><input class="fld" type="number" step="any" min="0" id="wmin" ></div><div><label class="t" for="wr">Rain in next 3 days (mm)</label><input class="fld" type="number" step="any" min="0" id="wr" ></div><div><label class="t" for="wh">Humidity (%)</label><input class="fld" type="number" step="any" min="0" id="wh" max="100"></div><div><label class="t" for="ww">Wind speed (km/h)</label><input class="fld" type="number" step="any" min="0" id="ww" ></div>
+<button class="go" type="button" id="wb">Show alerts</button><div id="wo" aria-live="polite"></div></div></div>
+<div id="tab-adm" hidden>
+<p class="lead" id="admsum">Loading saved users…</p>
+<div class="scroll"><table id="adm"></table></div>
+<p class="hint">Only admins see this tab. Select a row to open that person’s history.</p>
+<div id="hist"></div>
+</div>
+</div>
+<footer>A rule-based guide for planning and learning. Confirm with your local agriculture office before sowing.</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

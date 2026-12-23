@@ -1,0 +1,80 @@
+:root{
+  --bg:#eef0e4; --surface:#f8f9f1; --ink:#1f2a1c; --muted:#5d6b55; --line:#c5ccb5;
+  --accent:#2f5d34; --accent-ink:#f8f9f1; --soil:#8a5a2b; --warn:#a4561c;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#161c14;--surface:#1f271c;--ink:#e6ebd9;--muted:#a1ae96;--line:#394433;--accent:#8cc77a;--accent-ink:#13200f;--soil:#d1a06a;--warn:#e09a62;}
+}
+:root[data-theme="dark"]{--bg:#161c14;--surface:#1f271c;--ink:#e6ebd9;--muted:#a1ae96;--line:#394433;--accent:#8cc77a;--accent-ink:#13200f;--soil:#d1a06a;--warn:#e09a62;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;line-height:1.6;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 18px 56px}
+h1{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 28px}
+form{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--soil);border-radius:4px;padding:22px;display:grid;gap:22px;grid-template-columns:1fr 1fr}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,label.t{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-weight:600;font-size:1rem;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{border:1px solid var(--line);border-radius:3px;padding:7px 13px;cursor:pointer;background:var(--bg);font-size:.95rem}
+.opts input:checked+label{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opts input:focus-visible+label,button:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--soil);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+output{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-weight:600;color:var(--accent)}
+.hint{color:var(--muted);font-size:.85rem;margin:4px 0 0}
+.full{grid-column:1/-1}
+button.go{font:600 1rem "Bricolage Grotesque","Trebuchet MS",sans-serif;background:var(--accent);color:var(--accent-ink);border:0;border-radius:3px;padding:13px 26px;cursor:pointer}
+button.go:hover{filter:brightness(1.1)}
+#results{margin-top:34px}
+#results h2{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-size:1.5rem;margin:0 0 4px}
+.empty{color:var(--muted)}
+.crop{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+.crop h3{margin:0;font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-size:1.2rem}
+.score{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-weight:700;font-size:1.3rem;color:var(--accent);text-align:right}
+.bar{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.crop p{grid-column:1/-1;margin:4px 0 0;font-size:.95rem}
+.why{color:var(--muted)}
+.flag{color:var(--warn)}
+.top{border-left:6px solid var(--accent)}
+footer{margin-top:36px;color:var(--muted);font-size:.85rem}
+#lf{display:block;max-width:440px;padding:22px}
+.fld{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;margin:6px 0 14px}
+#otp{letter-spacing:.35em;font-size:1.3rem}
+.demo{background:var(--bg);border:1px dashed var(--soil);padding:10px 12px;border-radius:3px;font-size:.92rem;margin:8px 0}
+.err{color:var(--warn);margin:12px 0 0;min-height:1.4em}
+button.link{background:none;border:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 6px}
+button.link:disabled{color:var(--muted);text-decoration:none;cursor:default}
+.user{display:flex;justify-content:flex-end;align-items:center;gap:6px;color:var(--muted);font-size:.9rem}
+.tabs,.modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.tabs button,.modes button{font:600 1rem "Bricolage Grotesque","Trebuchet MS",sans-serif;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true],.modes button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button:focus-visible,.modes button:focus-visible{outline:3px solid var(--soil);outline-offset:-3px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface);margin-top:12px}
+#cal{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+#cal th,#cal td{border:1px solid var(--line);padding:0;height:30px;text-align:center}
+#cal thead th{padding:6px 2px;font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif}
+#cal th.now{background:var(--soil);color:var(--surface)}
+#cal tbody th{text-align:left;padding:4px 10px;min-width:150px;position:sticky;left:0;background:var(--surface);font-weight:600}
+#cal td.s{background:var(--soil)}
+#cal td.g{background:color-mix(in srgb,var(--accent) 28%,var(--surface))}
+#cal td.h{background:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.9rem;margin-top:12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.legend .s{background:var(--soil)}.legend .g{background:color-mix(in srgb,var(--accent) 28%,var(--surface))}.legend .h{background:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cs{max-width:260px}
+#adm{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+#adm th,#adm td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+#adm tbody tr{cursor:pointer}
+#adm tbody tr:hover,#adm tr.sel{background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+#regf label.t{display:block}
+#hist{margin-top:16px}
+#hist h3{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;margin:0 0 6px}
+#hist ul{margin:0;padding-left:20px}
+#hist li{margin:4px 0;font-size:.93rem}
+.adv{grid-column:1/-1;font-size:.93rem}.panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px}#dx{white-space:pre-wrap}
