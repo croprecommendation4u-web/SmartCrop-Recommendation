@@ -109,7 +109,7 @@
   function show(season) {
     const cards = crops[season].map(c => {
       const [icon, name] = c.split(" ");
-      return `<div class="crop"><span>${icon}</span>${name}</div>`;
+             return `<div class="fcard"><span>${icon}</span>${name}</div>`; 
     }).join("");
     strip.firstChild.innerHTML = cards.repeat(6);
   }
